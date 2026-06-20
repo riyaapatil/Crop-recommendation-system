@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Recommendation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#f0f4f8;min-height:100vh;display:flex;flex-direction:column;padding:20px}
+        .navbar{background:white;padding:15px 40px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.05);display:flex;justify-content:space-between;align-items:center;max-width:1200px;margin:0 auto 30px;width:100%}
+        .navbar-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+        .navbar-brand .logo{font-size:28px}
+        .navbar-brand .brand-text{font-weight:700;font-size:20px;color:#1a202c}
+        .navbar-brand .brand-text span{color:#6b46c1}
+        .nav-badge{background:linear-gradient(135deg,#6b46c1 0%,#805ad5 100%);color:white;padding:5px 16px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:0.5px}
+        .container{max-width:900px;margin:0 auto;width:100%;flex:1}
+        .main-card{background:white;border-radius:24px;padding:45px;box-shadow:0 20px 60px rgba(0,0,0,0.08);border:1px solid rgba(0,0,0,0.04)}
+        .header{text-align:center;margin-bottom:35px}
+        .header .emoji-big{font-size:48px;display:block;margin-bottom:10px}
+        .header h1{font-size:32px;font-weight:800;color:#1a202c;margin-bottom:8px;letter-spacing:-0.5px}
+        .header h1 span{background:linear-gradient(135deg,#6b46c1 0%,#805ad5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .header .subtitle{color:#718096;font-size:16px;font-weight:400}
+        .sdg-badge{display:inline-block;background:#f0fff4;color:#276749;padding:6px 20px;border-radius:20px;font-size:13px;font-weight:600;margin-top:12px;border:1px solid #c6f6d5}
+        .form-group{margin-bottom:20px}
+        .form-group label{display:flex;align-items:center;gap:8px;margin-bottom:6px;color:#2d3748;font-weight:600;font-size:14px}
+        .form-group label .label-icon{font-size:18px}
+        .input-wrapper{position:relative;display:flex;align-items:center}
+        .form-group input{width:100%;padding:12px 16px;border:2px solid #e2e8f0;border-radius:12px;font-size:15px;font-family:'Inter',sans-serif;transition:all .2s;background:#f7fafc;color:#1a202c}
+        .form-group input:focus{outline:none;border-color:#6b46c1;background:white;box-shadow:0 0 0 4px rgba(107,70,193,0.1)}
+        .form-group input:hover{border-color:#b794f4}
+        .form-group input::placeholder{color:#a0aec0;font-weight:400}
+        .form-group .range-badge{font-size:12px;color:#718096;font-weight:500;margin-top:4px;text-align:right}
+        .features-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+        .btn-submit{width:100%;padding:16px;background:linear-gradient(135deg,#6b46c1 0%,#805ad5 100%);color:white;border:none;border-radius:14px;font-size:18px;font-weight:700;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:12px;letter-spacing:.3px}
+        .btn-submit:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(107,70,193,0.3)}
+        .btn-submit:active{transform:translateY(0)}
+        .info-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;padding-top:30px;border-top:2px solid #f7fafc}
+        .info-card{text-align:center;padding:16px;background:#f7fafc;border-radius:14px;transition:all .2s}
+        .info-card:hover{background:#edf2f7;transform:translateY(-2px)}
+        .info-card .icon{font-size:28px;display:block;margin-bottom:6px}
+        .info-card .title{font-size:13px;font-weight:600;color:#2d3748}
+        .info-card .desc{font-size:12px;color:#718096;margin-top:2px}
+        .footer{text-align:center;margin-top:30px;color:#a0aec0;font-size:13px;padding:20px}
+        .footer a{color:#6b46c1;text-decoration:none;font-weight:500}
+        .form-group input:invalid{border-color:#e2e8f0}
+        .form-group input:invalid:focus{border-color:#fc8181;box-shadow:0 0 0 4px rgba(252,129,129,0.1)}
+        @media(max-width:768px){.navbar{padding:12px 20px;flex-direction:column;gap:10px;text-align:center}
+        .main-card{padding:25px}
+        .features-grid{grid-template-columns:1fr;gap:15px}
+        .header h1{font-size:26px}
+        .info-row{grid-template-columns:1fr;gap:10px}
+        .btn-submit{font-size:16px;padding:14px}}
+        @media(max-width:480px){body{padding:10px}
+        .main-card{padding:18px;border-radius:16px}
+        .header .emoji-big{font-size:36px}
+        .header h1{font-size:22px}}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <span class="logo">🌾</span>
+            <span class="brand-text">Crop<span>Recommend</span></span>
+        </a>
+        <span class="nav-badge">🌍 SDG 2: Zero Hunger</span>
+    </nav>
+    <div class="container">
+        <div class="main-card">
+            <div class="header">
+                <span class="emoji-big">🌱</span>
+                <h1>Smart Crop <span>Recommendation</span></h1>
+                <p class="subtitle">Enter your soil and climate parameters for AI-powered suggestions</p>
+                <div class="sdg-badge">🌍 Supporting Sustainable Agriculture</div>
+            </div>
+            <form action="/predict" method="POST">
+                <div class="features-grid">
+                    <div class="form-group">
+                        <label><span class="label-icon">🧪</span> Nitrogen (N)</label>
+                        <input type="number" step="0.1" name="N" placeholder="e.g., 120" min="0" max="300" required>
+                        <div class="range-badge">0 - 300 kg/ha</div>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="label-icon">🧪</span> Phosphorus (P)</label>
+                        <input type="number" step="0.1" name="P" placeholder="e.g., 60" min="0" max="150" required>
+                        <div class="range-badge">0 - 150 kg/ha</div>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="label-icon">🧪</span> Potassium (K)</label>
+                        <input type="number" step="0.1" name="K" placeholder="e.g., 80" min="0" max="300" required>
+                        <div class="range-badge">0 - 300 kg/ha</div>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="label-icon">🔬</span> Soil pH</label>
+                        <input type="number" step="0.1" name="pH" placeholder="e.g., 6.5" min="4.5" max="8.5" required>
+                        <div class="range-badge">4.5 - 8.5</div>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="label-icon">🌧️</span> Rainfall</label>
+                        <input type="number" step="0.1" name="rainfall" placeholder="e.g., 1200" min="0" max="2500" required>
+                        <div class="range-badge">0 - 2500 mm/year</div>
+                    </div>
+                    <div class="form-group">
+                        <label><span class="label-icon">🌡️</span> Temperature</label>
+                        <input type="number" step="0.1" name="temperature" placeholder="e.g., 25" min="5" max="45" required>
+                        <div class="range-badge">5 - 45 °C</div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit"><span>🌾</span> Get Recommendation</button>
+            </form>
+            <div class="info-row">
+                <div class="info-card"><span class="icon">🎯</span><div class="title">10+ Crops</div><div class="desc">Comprehensive database</div></div>
+                <div class="info-card"><span class="icon">🤖</span><div class="title">AI Powered</div><div class="desc">Machine learning predictions</div></div>
+                <div class="info-card"><span class="icon">📊</span><div class="title">~95% Accuracy</div><div class="desc">Reliable recommendations</div></div>
+            </div>
+        </div>
+        <div class="footer">Made with ❤️ for sustainable agriculture • <a href="#">About</a> • <a href="#">API</a></div>
+    </div>
+</body>
+</html>

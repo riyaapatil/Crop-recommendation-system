@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recommendation Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;background:#f0f4f8;min-height:100vh;padding:20px}
+        .navbar{background:white;padding:15px 40px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,0.05);display:flex;justify-content:space-between;align-items:center;max-width:1000px;margin:0 auto 30px;width:100%}
+        .navbar-brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+        .navbar-brand .logo{font-size:28px}
+        .navbar-brand .brand-text{font-weight:700;font-size:20px;color:#1a202c}
+        .navbar-brand .brand-text span{color:#6b46c1}
+        .nav-badge{background:linear-gradient(135deg,#6b46c1 0%,#805ad5 100%);color:white;padding:5px 16px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:0.5px}
+        .container{max-width:1000px;margin:0 auto;width:100%}
+        .main-card{background:white;border-radius:24px;padding:45px;box-shadow:0 20px 60px rgba(0,0,0,0.08);border:1px solid rgba(0,0,0,0.04)}
+        .error-box{background:#fff5f5;border:2px solid #feb2b2;border-radius:16px;padding:30px;text-align:center}
+        .error-box .error-icon{font-size:48px;display:block;margin-bottom:10px}
+        .error-box h3{color:#c53030;font-size:22px;margin-bottom:8px}
+        .error-box p{color:#742a2a;margin-bottom:4px}
+        .result-header{text-align:center;margin-bottom:30px}
+        .result-header h1{font-size:28px;font-weight:800;color:#1a202c}
+        .result-header h1 span{background:linear-gradient(135deg,#6b46c1 0%,#805ad5 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .result-box{background:linear-gradient(135deg,#6b46c1 0%,#805ad5 50%,#9f7aea 100%);border-radius:20px;padding:40px 30px;text-align:center;color:white;margin-bottom:30px;position:relative;overflow:hidden}
+        .result-box::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(255,255,255,0.05) 0%,transparent 70%);animation:shimmer 8s ease-in-out infinite}
+        @keyframes shimmer{0%,100%{transform:translateX(-20%) rotate(0deg)}50%{transform:translateX(20%) rotate(5deg)}}
+        .result-box .label{font-size:14px;opacity:0.8;font-weight:500;letter-spacing:2px;text-transform:uppercase;position:relative;z-index:1}
+        .result-box .crop-name{font-size:56px;font-weight:800;margin:12px 0;position:relative;z-index:1;letter-spacing:-1px;text-shadow:0 4px 20px rgba(0,0,0,0.1)}
+        .result-box .confidence{display:inline-block;background:rgba(255,255,255,0.2);padding:8px 32px;border-radius:30px;font-size:16px;font-weight:600;position:relative;z-index:1;backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.1)}
+        .result-box .confidence .num{font-size:22px;font-weight:800}
+        .section{margin:24px 0;padding:24px;background:#f7fafc;border-radius:16px;border:1px solid #edf2f7;transition:all .2s}
+        .section:hover{border-color:#e2e8f0;box-shadow:0 4px 12px rgba(0,0,0,0.03)}
+        .section-header{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+        .section-header .icon{font-size:24px}
+        .section-header h3{font-size:17px;font-weight:700;color:#1a202c}
+        .section-header .badge{margin-left:auto;background:#e2e8f0;color:#4a5568;padding:2px 12px;border-radius:12px;font-size:12px;font-weight:600}
+        .crop-item{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:white;border-radius:12px;margin:8px 0;border:1px solid #e2e8f0;transition:all .2s}
+        .crop-item:hover{border-color:#b794f4;box-shadow:0 2px 8px rgba(107,70,193,0.06);transform:translateX(4px)}
+        .crop-item .rank{font-weight:700;color:#6b46c1;margin-right:14px;font-size:14px;background:#f0f4ff;padding:2px 10px;border-radius:8px}
+        .crop-item .name{font-weight:600;color:#2d3748;flex:1;font-size:15px}
+        .crop-item .conf{color:#6b46c1;font-weight:700;background:#f0f4ff;padding:4px 16px;border-radius:20px;font-size:14px}
+        .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+        .detail-item{background:white;padding:14px 18px;border-radius:12px;border:1px solid #edf2f7}
+        .detail-item .label{font-size:12px;font-weight:600;color:#718096;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px}
+        .detail-item .value{font-size:15px;font-weight:500;color:#1a202c}
+        .input-summary{background:#ebf8ff;border-radius:16px;padding:20px 24px;margin-top:24px;border:1px solid #bee3f8;transition:all .2s}
+        .input-summary:hover{border-color:#90cdf4}
+        .input-summary .title{font-weight:700;color:#2b6cb0;font-size:14px;display:block;margin-bottom:12px}
+        .input-summary .tags{display:flex;flex-wrap:wrap;gap:8px}
+        .input-summary .tag{display:inline-flex;align-items:center;gap:6px;background:white;padding:6px 16px;border-radius:20px;font-size:13px;border:1px solid #bee3f8;color:#2d3748}
+        .input-summary .tag strong{color:#2b6cb0}
+        .action-buttons{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+        .btn{padding:14px 24px;border:none;border-radius:14px;font-size:16px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:all .3s;text-align:center;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:10px}
+        .btn-primary{background:linear-gradient(135deg,#6b46c1 0%,#805ad5 100%);color:white}
+        .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(107,70,193,0.3);color:white}
+        .btn-secondary{background:#edf2f7;color:#2d3748}
+        .btn-secondary:hover{background:#e2e8f0;transform:translateY(-2px);color:#1a202c}
+        @media(max-width:768px){.navbar{padding:12px 20px;flex-direction:column;gap:10px;text-align:center}
+        .main-card{padding:25px}
+        .result-box .crop-name{font-size:38px}
+        .detail-grid{grid-template-columns:1fr}
+        .action-buttons{grid-template-columns:1fr}
+        .result-header h1{font-size:22px}}
+        @media(max-width:480px){body{padding:10px}
+        .main-card{padding:18px;border-radius:16px}
+        .result-box{padding:25px 20px}
+        .result-box .crop-name{font-size:30px}
+        .crop-item{flex-wrap:wrap;gap:8px}
+        .crop-item .rank{margin-right:8px}}
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <span class="logo">🌾</span>
+            <span class="brand-text">Crop<span>Recommend</span></span>
+        </a>
+        <span class="nav-badge">🌍 SDG 2: Zero Hunger</span>
+    </nav>
+    <div class="container">
+        <div class="main-card">
+            <div class="result-header">
+                <h1>🌾 Recommendation <span>Results</span></h1>
+            </div>
+            {% if error %}
+            <div class="error-box">
+                <span class="error-icon">❌</span>
+                <h3>Something went wrong</h3>
+                <p>{{ error }}</p>
+                <p style="margin-top:8px; font-size:14px; color:#9b2c2c;">Please check your inputs and try again.</p>
+            </div>
+            {% else %}
+            <div class="result-box">
+                <div class="label">🌟 Best Crop For Your Land</div>
+                <div class="crop-name">{{ recommended_crop }}</div>
+                <div class="confidence">Confidence: <span class="num">{{ "%.1f"|format(confidence) }}</span>%</div>
+            </div>
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">🏆</span>
+                    <h3>Top Recommendations</h3>
+                    <span class="badge">Based on your inputs</span>
+                </div>
+                {% for crop in top_recommendations %}
+                <div class="crop-item">
+                    <span class="rank">#{{ loop.index }}</span>
+                    <span class="name">{{ crop.crop }}</span>
+                    <span class="conf">{{ "%.1f"|format(crop.confidence) }}%</span>
+                </div>
+                {% endfor %}
+            </div>
+            <div class="section">
+                <div class="section-header">
+                    <span class="icon">🌱</span>
+                    <h3>Crop Details</h3>
+                    <span class="badge">Essential info</span>
+                </div>
+                <div class="detail-grid">
+                    <div class="detail-item">
+                        <span class="label">📝 Description</span>
+                        <span class="value">{{ crop_details.description if crop_details.description else 'Information not available' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">🌍 Soil Type</span>
+                        <span class="value">{{ crop_details.soil_type if crop_details.soil_type else 'Information not available' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">💧 Water Requirement</span>
+                        <span class="value">{{ crop_details.water_requirement if crop_details.water_requirement else 'Information not available' }}</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="label">🌱 Growing Season</span>
+                        <span class="value">{{ crop_details.growing_season if crop_details.growing_season else 'Information not available' }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="input-summary">
+                <span class="title">📋 Your Input Parameters</span>
+                <div class="tags">
+                    <span class="tag"><strong>N:</strong> {{ input_data.N }} mg/kg</span>
+                    <span class="tag"><strong>P:</strong> {{ input_data.P }} mg/kg</span>
+                    <span class="tag"><strong>K:</strong> {{ input_data.K }} mg/kg</span>
+                    <span class="tag"><strong>pH:</strong> {{ input_data.pH }}</span>
+                    <span class="tag"><strong>Rainfall:</strong> {{ input_data.rainfall }} mm</span>
+                    <span class="tag"><strong>Temp:</strong> {{ input_data.temperature }}°C</span>
+                </div>
+            </div>
+            {% endif %}
+            <div class="action-buttons">
+                <a href="/" class="btn btn-primary">🔄 New Prediction</a>
+                <button onclick="window.print()" class="btn btn-secondary">📄 Print Results</button>
+            </div>
+        </div>
+        <div style="text-align:center; margin-top:30px; color:#a0aec0; font-size:13px; padding:20px;">
+            Made with ❤️ for sustainable agriculture • 
+            <a href="/" style="color:#6b46c1; text-decoration:none; font-weight:500;">Home</a>
+        </div>
+    </div>
+</body>
+</html>

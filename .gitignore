@@ -1,0 +1,65 @@
+# Create .gitignore file
+@'
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Virtual Environment
+venv/
+env/
+ENV/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Project specific
+models/*.pkl
+models/*.joblib
+data/*.csv
+data/*.json
+
+# Logs
+*.log
+*.pid
+*.seed
+
+# OS
+.DS_Store
+Thumbs.db
+*.tmp
+
+# Flask
+instance/
+.webassets-cache
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Distribution
+dist/
+build/
+*.egg-info/
+'@ | Out-File -FilePath ".gitignore" -Encoding UTF8
